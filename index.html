@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090812">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUMORA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="description" content="LUMORA — سینمای گروهی؛ ساخت اتاق و تماشای فیلم با دوستان.">
+<title>LUMORA — سینمای گروهی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090812;--panel:#12101f;--panel2:#19152a;--line:#302747;--purple:#9b6cff;--pink:#ed68c8;--muted:#aaa2bd;--white:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39205c 0%,#151025 36%,#090812 75%);color:var(--white);font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;color:white}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);border-bottom:1px solid #ffffff12;background:#09081288;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1px;font-size:20px;direction:ltr}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#b77aff,#743cff 55%,#ed68c8);display:grid;place-items:center;box-shadow:0 0 28px #9b6cff66;font-size:20px}
+.status{font-size:12px;color:#c9b7ef;border:1px solid #7954ad66;border-radius:30px;padding:7px 12px;background:#9b6cff12}
+main{width:min(1120px,92%);margin:0 auto;padding:55px 0 70px}.hero{text-align:center;margin-bottom:38px}.eyebrow{color:#c29cff;font-size:12px;letter-spacing:3px;font-weight:700;direction:ltr}.hero h1{font-size:clamp(34px,6vw,62px);margin:10px 0 8px;font-weight:900;letter-spacing:-1.5px}.hero h1 span{background:linear-gradient(90deg,#fff,#c9a7ff,#ed8bd7);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:14px}
+.glowline{width:100px;height:3px;margin:23px auto;background:linear-gradient(90deg,transparent,var(--pink),var(--purple),transparent);border-radius:9px;box-shadow:0 0 18px #b67aff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(145deg,#191529ed,#100e1bea);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 18px 55px #0005;position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#9b6cff12;filter:blur(35px);top:-100px;left:-50px;pointer-events:none}
+.card h2{font-size:18px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted);margin:0 0 22px}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}.field label{font-size:12px;color:#c9c0d9}.field input{width:100%;border:1px solid #3a3150;background:#0c0a15;color:white;border-radius:12px;padding:13px 14px;outline:none;direction:rtl}.field input:focus{border-color:#a879ff;box-shadow:0 0 0 3px #9b6cff20}.btn{border-radius:12px;padding:12px 18px;font-weight:800;background:linear-gradient(100deg,#8b5cf6,#bd68df);box-shadow:0 8px 25px #8b5cf633;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#282139;border:1px solid #44375e;box-shadow:none}.btn.full{width:100%}.tiny{font-size:11px;color:#8f87a2;line-height:1.9;margin-top:13px}
+.room{display:none}.room.active{display:block}.home.hidden{display:none}.roomtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.roomtitle{font-size:20px;font-weight:900}.roomcode{direction:ltr;font-size:13px;color:#d5bcff;background:#241a38;border:1px solid #60438d;padding:8px 13px;border-radius:10px}
+.watchgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:16px}.playercard,.chatcard{background:#110f1c;border:1px solid var(--line);border-radius:19px;overflow:hidden}.player{aspect-ratio:16/9;background:radial-gradient(circle at center,#2b1d46,#08070d 70%);display:flex;align-items:center;justify-content:center;position:relative}.player video{width:100%;height:100%;object-fit:contain;background:#000}.emptyplayer{text-align:center;padding:20px}.playicon{width:62px;height:62px;border-radius:50%;background:#9b6cff25;border:1px solid #b18aff88;display:grid;place-items:center;margin:0 auto 12px;font-size:24px;box-shadow:0 0 35px #9b6cff33}.emptyplayer strong{display:block}.emptyplayer span{font-size:11px;color:var(--muted)}
+.urlbar{display:flex;gap:8px;padding:13px;border-top:1px solid #ffffff12}.urlbar input{min-width:0;flex:1;background:#0b0912;border:1px solid #3a3150;border-radius:10px;color:#fff;padding:10px 12px;direction:ltr;font-size:12px}.urlbar button{padding:9px 14px;font-size:12px}
+.controls{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #ffffff12;flex-wrap:wrap}.controls button{background:#282139;border:1px solid #44375e;border-radius:9px;padding:8px 12px;font-size:12px}.controls button:disabled{opacity:.35;cursor:not-allowed}.leaderlabel{font-size:11px;color:#c5a4ff;margin-right:auto}
+.chathead{padding:15px 16px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;font-weight:800;font-size:14px}.online{font-size:11px;color:#8fe4b7;font-weight:500}.messages{height:290px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:11px}.msg{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.msg b{color:#c6a5ff;margin-left:5px}.msg.system{color:#938aa7;font-size:11px;text-align:center}.send{display:flex;gap:7px;padding:12px;border-top:1px solid #ffffff12}.send input{min-width:0;flex:1;background:#0b0912;border:1px solid #3a3150;border-radius:10px;padding:10px;color:white}.send button{border-radius:10px;background:#8d5cf2;padding:0 14px}
+.members{display:flex;gap:7px;flex-wrap:wrap;padding:14px;border-top:1px solid #ffffff12}.member{font-size:11px;background:#211a31;border:1px solid #3d3156;padding:6px 10px;border-radius:30px;color:#d9cbed}.member.leader{border-color:#a67aff;color:#d8c0ff}
+.note{border:1px solid #6b4c8b;background:#21172e;border-radius:13px;padding:12px 14px;color:#cdb8e9;font-size:11px;line-height:1.9;margin-top:18px}
+footer{text-align:center;color:#716a82;font-size:11px;margin-top:35px}
+.card,.playercard,.chatcard{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.card:hover{border-color:#654b8b;box-shadow:0 20px 60px #0007}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #d2b6ff;outline-offset:3px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{font-size:11px;color:#d9c8f5;background:#211832;border:1px solid #4b3868;border-radius:30px;padding:7px 11px}
+.hero .featureline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.featureline span{font-size:11px;color:#c9bddc;background:#ffffff08;border:1px solid #ffffff12;padding:7px 11px;border-radius:30px}
+.roomtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.copybtn{background:#282139;border:1px solid #44375e;border-radius:10px;padding:8px 11px;font-size:11px}
+.playerhint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;color:#a99fba;font-size:10px;border-top:1px solid #ffffff10}
+.playerhint strong{color:#d7c3ff;font-weight:600}
+.chatstatus{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;background:#8fe4b7;border-radius:50%;box-shadow:0 0 10px #8fe4b788}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#211832;border:1px solid #7656a4;color:#f4eaff;border-radius:12px;padding:11px 16px;font-size:12px;z-index:20;transition:.25s;box-shadow:0 12px 35px #0008}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.emptyplayer{max-width:330px}
+.emptyplayer .playicon{transition:transform .25s}
+.player:hover .playicon{transform:scale(1.06)}
+.member{max-width:100%;overflow-wrap:anywhere}
+.msg{animation:msgIn .18s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:760px){main{padding-top:38px}.grid,.watchgrid{grid-template-columns:1fr}.card{padding:21px}.messages{height:220px}.top{height:65px}.hero{margin-bottom:27px}}
+/* LUMORA cinematic poster background — home screen only */
+.home{position:relative;isolation:isolate;border-radius:28px;padding:24px clamp(12px,2vw,24px) 30px;overflow:hidden}
+.home::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(7,5,14,.48) 0%,rgba(7,5,14,.70) 48%,rgba(7,5,14,.94) 100%),url("lumora-poster.webp") center 16%/cover no-repeat;opacity:.92;border:1px solid rgba(174,112,255,.18);border-radius:28px}
+.home .hero{padding:18px 8px 0;text-shadow:0 2px 18px #000}
+.home .hero h1{font-size:clamp(38px,7vw,68px);letter-spacing:1px;text-transform:uppercase}
+.home .hero h1 span{filter:drop-shadow(0 0 15px #a75bff88)}
+.home .card{background:linear-gradient(145deg,rgba(18,14,30,.94),rgba(9,8,18,.94));backdrop-filter:blur(5px)}
+
+
+/* LUMORA visual refresh */
+.brand{gap:12px}.logo{display:grid;place-items:center;color:#f4d5ff;border:1px solid #d6a0ff88;box-shadow:0 0 22px #a44cff77,inset 0 0 12px #a44cff33}
+.logo svg{width:27px;height:27px}.brandword{font-size:20px;letter-spacing:2px;line-height:1;font-weight:900;background:linear-gradient(90deg,#fff,#d7a8ff,#f18cde);background-clip:text;color:transparent}
+.brandword small{display:block;font-size:8px;letter-spacing:3px;text-align:center;margin-top:5px;color:#bca2df}
+.top-actions{gap:7px}.navbtn{background:#171126;border:1px solid #493363;color:#ddc6ff;border-radius:22px;padding:8px 13px;font-size:11px;transition:.2s}
+.navbtn:hover{background:#2a1942;border-color:#a76cff;transform:translateY(-1px)}
+.hero h1 span{background:linear-gradient(90deg,#fff,#c9a7ff,#ed8bd7);background-clip:text;color:transparent}
+.video-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,#05030bc9 0%,transparent 27%,transparent 70%,#05030b55 100%);opacity:0;transition:opacity .22s}
+.player:hover .video-overlay,.video-overlay:focus-within,.video-overlay.show-controls{opacity:1}
+.center-play{width:66px;height:66px;border-radius:50%;background:#130d20b8;border:1px solid #d5a4ff;box-shadow:0 0 28px #a34dff88;font-size:25px;backdrop-filter:blur(10px)}
+.video-controls{position:absolute;left:0;right:0;bottom:0;padding:12px 15px 10px;background:linear-gradient(transparent,#08050ee8)}
+.seekbar{width:100%;height:4px;accent-color:#b76cff;cursor:pointer;display:block;margin:0 0 10px}
+.video-control-row,.control-left{display:flex;align-items:center;gap:10px}
+.video-control-row{justify-content:space-between}
+.video-control-row button{background:#21172fdd;border:1px solid #725095;color:white;border-radius:9px;padding:7px 10px;font-size:12px}
+#timeLabel{font-size:11px;color:#eee;direction:ltr}
+.urlbar{background:#0d0a16}
+.typing-indicator{min-height:0;padding:0 14px;color:#c89aff;font-size:11px;overflow:hidden;transition:all .2s}
+.typing-indicator.active{min-height:28px;padding:7px 14px}
+.typing-dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:5px}
+.typing-dots i{width:5px;height:5px;border-radius:50%;background:#bd79ff;animation:typingBounce .85s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.14s}.typing-dots i:nth-child(3){animation-delay:.28s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.msg{animation:messageEnter .16s ease-out}
+@keyframes messageEnter{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.modal-backdrop{position:fixed;inset:0;background:#05030bc9;backdrop-filter:blur(9px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex;animation:fadeIn .2s ease}
+.info-modal{width:min(520px,100%);max-height:82vh;overflow:auto;position:relative;background:linear-gradient(145deg,#211631,#100d1b);border:1px solid #8155ae;border-radius:22px;padding:27px;box-shadow:0 20px 80px #000a,0 0 35px #8d4bce22}
+.modal-close{position:absolute;left:15px;top:12px;background:#30213f;border:1px solid #5e4279;border-radius:50%;width:32px;height:32px;font-size:20px}
+.modal-kicker{color:#c99cff;font-size:10px;letter-spacing:2px;direction:ltr}
+.info-modal h2{font-size:21px;margin:12px 0 18px}
+.modal-body{font-size:13px;line-height:2.2;color:#d7cce8}
+.modal-body h3{font-size:14px;color:#d6b2ff;margin:14px 0 4px}
+.modal-body ol{padding-right:20px;margin:5px 0}
+.modal-body li{margin:4px 0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.top-actions .status{display:none}.navbtn{padding:7px 9px;font-size:10px}.brandword{font-size:17px}.video-overlay{opacity:1}.center-play{width:54px;height:54px}.video-controls{padding:8px}.control-left{gap:6px}.video-control-row button{padding:6px 8px}}
+
+
+.roster-head{display:flex;align-items:baseline;justify-content:space-between;padding:13px 15px 0;gap:8px}
+.roster-head strong{font-size:13px;color:#e6d5ff}.roster-head span{font-size:10px;color:#9286a8}
+/* Compact circular cinema roster: static to keep mobile rendering light */
+.members{align-items:flex-start;justify-content:flex-start;gap:15px 12px}
+.member-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:68px;max-width:82px;padding:2px 3px;background:transparent;border:0;border-radius:0;animation:none;}
+.member-card.leader{border:0;box-shadow:none}
+.member-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;font-size:24px;position:relative;overflow:visible;border:2px solid #aaa5b5;box-shadow:0 0 0 2px #17131f;background:#211832}
+.member-avatar:after{display:none}
+.member-avatar.photo-avatar{display:grid;place-items:center;background:#211832;border-radius:50%;overflow:hidden}
+.member-avatar.photo-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.member-card.leader .member-avatar{border:2px solid #f0c75e;box-shadow:0 0 0 2px #6d501c,0 0 13px #e7b94455}
+.member-card.leader .member-avatar:before{content:"♛";position:absolute;z-index:2;top:-12px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;color:#ffd76a;text-shadow:0 1px 5px #000,0 0 8px #e6b94e}
+.member-info{min-width:0;width:100%;text-align:center}
+.member-info b{display:block;font-size:11px;color:#f2eaff;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.member-info small{display:none}
+.member-online{display:inline-block;width:6px;height:6px;border-radius:50%;background:#61e6a2;margin-left:4px}
+.profile-modal{max-width:460px}
+.profile-subtitle{color:#a99fba;font-size:11px;margin:-8px 0 14px}.photo-pick{display:flex;align-items:center;gap:13px;padding:12px;border:1px dashed #75549a;border-radius:15px;background:#100d1b;margin:10px 0 15px}.photo-preview{width:66px;height:66px;flex:0 0 66px;border-radius:18px;object-fit:cover;background:linear-gradient(135deg,#392451,#171126);border:1px solid #a77be0;display:grid;place-items:center;font-size:25px}.photo-pick-copy{min-width:0;flex:1}.photo-pick-copy strong{display:block;font-size:12px}.photo-pick-copy small{display:block;color:#a99fba;font-size:10px;line-height:1.7;margin-top:4px}.photo-pick button{margin-top:7px;padding:7px 11px;border-radius:9px;background:#35234c;border:1px solid #705093;font-size:10px}.photo-input{display:none}
+.profile-name-label{display:block;font-size:11px;color:#d8c4f5;margin-bottom:6px}
+.profile-name-input{width:100%;padding:12px 14px;border-radius:12px;background:#0b0912;border:1px solid #49375f;color:#fff;outline:none;direction:rtl;margin-bottom:13px}
+.profile-name-input:focus{border-color:#b77aff;box-shadow:0 0 0 3px #9b6cff20}
+.profile-tabs{display:flex;gap:8px;margin-bottom:12px}
+.profile-tab{flex:1;border:1px solid #49375f;background:#171126;color:#bda9d8;border-radius:11px;padding:9px}
+.profile-tab.active{border-color:#b477ff;background:#392050;color:#fff;box-shadow:0 0 16px #a24cff33}
+.profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-height:245px;overflow:auto;padding:2px 2px 10px}
+.profile-option{background:#171222;border:1px solid #3c2d52;border-radius:15px;padding:9px 5px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.18s;min-width:0}
+.profile-option:hover{transform:translateY(-2px);border-color:#a66aff}
+.profile-option.selected{border-color:#d5a4ff;background:#2a1940;box-shadow:0 0 18px #a34dff45}
+.profile-art{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:30px;background:var(--avatar-bg);box-shadow:inset 0 0 15px #fff2,0 0 18px var(--avatar-glow);animation:none}
+.profile-option:nth-child(even) .profile-art{animation:none}
+.profile-option span:last-child{font-size:10px;color:#e5d8f5}
+.save-profile{margin-top:6px}
+@keyframes avatarOrbit{to{transform:rotate(360deg)}}
+@keyframes memberPop{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.roster-head{align-items:flex-start;flex-direction:column;gap:2px}}
+
+
+/* Lightweight static home panels */ .home .grid>.card{animation:none;will-change:auto;transform:none;translate:0 0;}50%{translate:0 -9px;box-shadow:0 25px 62px #0008,0 0 24px #9b6cff18}}
+.info-modal{transform:translateY(18px) scale(.96);opacity:0;transition:transform .34s cubic-bezier(.2,.85,.25,1),opacity .25s ease}
+.modal-backdrop.open .info-modal{transform:translateY(0) scale(1);opacity:1}
+.info-modal:before{content:"";position:absolute;inset:0 12% auto;height:1px;background:linear-gradient(90deg,transparent,#e1b7ff,transparent);box-shadow:0 0 18px #bd7aff;pointer-events:none}
+.creator-emblem{width:54px;height:54px;margin:12px auto 8px;border-radius:18px;display:grid;place-items:center;font-size:25px;color:#f4d8ff;background:linear-gradient(145deg,#a75cff55,#ed68c833);border:1px solid #d5a4ff88;box-shadow:0 0 32px #a34dff44;animation:creatorPulse 2.8s ease-in-out infinite}
+.creator-name{font-size:24px!important;font-weight:900;letter-spacing:1.4px;direction:ltr;text-align:center;color:#ead5ff!important;text-shadow:0 0 22px #b66bff88;margin:8px 0 0!important}
+.creator-caption{text-align:center;color:#a88acb;font-size:9px;letter-spacing:3px;direction:ltr;margin:5px 0 18px}
+@keyframes creatorPulse{50%{box-shadow:0 0 42px #a34dff77;transform:translateY(-2px)}}
+.sound-toggle{white-space:nowrap}
+.msg.chat-message{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:13px;background:#ffffff06;border:1px solid #ffffff0a}
+.msg-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;object-fit:cover;background:#30204c;border:1px solid #ffffff25}
+.msg-avatar-fallback{display:grid;place-items:center;color:#d7baff;font-size:15px}
+.msg-content{min-width:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-content b{display:block;margin:0 0 2px;color:#c6a5ff;font-size:10px}
+.msg-content span{color:#f1eafa;font-size:12px}
+.chatcard{overflow:hidden;overflow-anchor:none}
+.messages{overflow-anchor:none;overscroll-behavior:contain}
+@media(max-width:760px){
+  .home .grid>.card{animation-duration:8s}
+  .home .grid>.card:hover{transform:none}
+  .chatcard{scroll-margin-top:12px}
+  body.chat-keyboard-open{overscroll-behavior:none}
+}
+@media(prefers-reduced-motion:reduce){.home .grid>.card{animation:none}}
+#installAppBtn[hidden]{display:none!important}
+#installAppBtn{border-color:#9b6cff;color:#f0dcff;background:linear-gradient(110deg,#35204f,#211632);box-shadow:0 0 16px #9b6cff30}
+@media(max-width:760px){#installAppBtn{padding:7px 9px;font-size:10px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10.5 37 24 8 37.5Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M13 16 30 24 13 32Z" fill="currentColor" opacity=".9"/></svg></div><span class="brandword">LUMORA<small>WATCH TOGETHER</small></span></div>
+  <div class="top-actions">
+    <button class="navbtn" id="homeNav">⌂ خانه</button>
+    <button class="navbtn" id="tutorialBtn">؟ آموزش</button>
+    <button class="navbtn" id="aboutBtn">✦ سازنده</button>
+    <button class="navbtn" id="installAppBtn" type="button" hidden>＋ نصب اپ</button>
+    <div class="status">● سینمای گروهی</div>
+  </div>
+</header>
+<main>
+<section class="home" id="home">
+ <div class="hero"><div class="eyebrow">YOUR PRIVATE CINEMA EXPERIENCE</div><h1>فیلم، <span>با هم</span></h1><p>یک اتاق خصوصی بساز، دوستانت رو دعوت کن و تجربه تماشای گروهی بساز.</p><div class="glowline"></div><div class="featureline"><span>✦ اتاق خصوصی</span><span>◉ چت گروهی</span><span>▶ پخش فیلم</span></div></div>
+ <div class="grid">
+  <div class="card"><h2>✦ ساخت لابی جدید</h2><p class="sub">تو سازنده و لیدر اتاق خواهی بود.</p><button class="btn full" id="createBtn">ساخت لابی و دریافت کد</button><p class="tiny">بعد از ساخت، کد اختصاصی رو برای دوستانت بفرست.</p></div>
+  <div class="card"><h2>⌁ ورود به لابی</h2><p class="sub">با کد دعوت وارد شو و بعد پروفایل خودت رو انتخاب کن.</p><div class="field"><label>کد ورود لابی</label><input id="joinCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" minlength="8" placeholder="مثلاً A1B2C3D4" aria-describedby="joinCodeHint" style="direction:ltr;text-transform:uppercase"></div><button class="btn secondary full" id="joinBtn">ورود به لابی</button><p class="tiny" id="joinCodeHint">کد دعوت ۸ کاراکتری رو دقیقاً وارد کن.</p></div>
+ </div>
+</section>
+<section class="room" id="room">
+ <div class="roomtop"><div><div class="roomtitle">در حال تماشای فیلم</div><div class="sub" style="margin:3px 0 0">اعضای آنلاین و پروفایل‌های تماشاگران</div><div class="leaderlabel" id="leaderLabel"></div></div><div class="roomtools"><div class="roomcode" id="roomCode">FG0000</div><button class="copybtn" id="copyCode">کپی کد دعوت</button></div></div>
+ <div class="watchgrid">
+  <div class="playercard">
+   <div class="player" id="playerBox">
+      <div class="emptyplayer" id="emptyPlayer"><div class="playicon">▶</div><strong>آماده تماشای فیلم؟</strong><span>لیدر می‌تونه لینک مستقیم فیلم رو وارد کنه</span></div>
+      <video id="video" playsinline preload="metadata" style="display:none"></video>
+      <div class="video-overlay" id="videoOverlay" style="display:none">
+        <button class="center-play" id="centerPlay" aria-label="پخش یا توقف">▶</button>
+        <div class="video-controls" id="videoControls">
+          <input id="seekBar" class="seekbar" type="range" min="0" max="1000" value="0" aria-label="موقعیت فیلم">
+          <div class="video-control-row">
+            <div class="control-left">
+              <button id="overlayPlay" aria-label="پخش">▶</button>
+              <button id="overlayBack" aria-label="۱۰ ثانیه عقب">↶ ۱۰</button>
+              <button id="overlayForward" aria-label="۱۰ ثانیه جلو">۱۰ ↷</button>
+              <span id="timeLabel">00:00 / 00:00</span>
+            </div>
+            <button id="overlayFullscreen" aria-label="تمام صفحه">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+   <div class="urlbar leader-only" id="urlBar"><input id="videoUrl" placeholder="لینک مستقیم ویدیو (MP4 یا WebM)" aria-label="لینک مستقیم ویدیو"><button class="btn" id="loadVideo">بارگذاری</button></div><div class="playerhint"><span>فرمت‌های پیشنهادی: <strong>MP4 · WebM</strong></span><span>فقط لینک مجاز و قابل پخش</span></div>
+   
+   <div class="roster-head"><strong>تماشاگران آنلاین</strong><span>افرادی که همین الان در حال تماشا هستند</span></div>
+   <div class="members" id="members"><span class="member leader">👑 لیدر</span></div>
+  </div>
+  <div class="chatcard"><div class="chathead"><span>💬 گفت‌وگوی لابی</span><span class="online chatstatus"><i class="dot"></i> اتاق فعال</span></div><div class="typing-indicator" id="typingIndicator" aria-live="polite"></div><div class="messages" id="messages"><div class="msg system">به سینمای گروهی خوش اومدی 🍿</div></div><div class="send"><input id="chatInput" maxlength="300" placeholder="پیامت رو بنویس..."><button id="sendBtn">➤</button></div></div>
+ </div>
+ <div class="note" id="roomNotice">👑 کنترل‌های پخش فقط برای لیدر فعال هستند. لینک مستقیم فایل ویدیویی (مثل MP4 یا WebM) رو وارد کن. لینک صفحه دانلود معمولاً قابل پخش نیست. وضعیت پخش و چت از طریق سرور همگام می‌شوند. لینک ویدیویی باید مستقیم و مجاز باشد.</div>
+ <div style="display:flex;justify-content:center;margin-top:18px"><button class="btn secondary" id="leaveBtn">خروج از لابی</button></div>
+</section>
+<footer>LUMORA · WATCH TOGETHER <span style="display:block;margin-top:6px">ساخته‌شده برای تماشای گروهی</span></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<div class="modal-backdrop" id="profileModal" aria-hidden="true">
+ <section class="info-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-kicker">LUMORA · YOUR PROFILE</div>
+  <h2 id="profileTitle">پروفایلت رو انتخاب کن</h2>
+  <p class="profile-subtitle">اسمت رو وارد کن و عکس پروفایلت رو از گالری گوشی انتخاب کن.</p>
+  <label class="profile-name-label" for="profileName">اسم نمایشی</label>
+  <input id="profileName" class="profile-name-input" maxlength="20" placeholder="اسمت رو وارد کن">
+  <div class="photo-pick"><img class="photo-preview" id="photoPreview" alt="پیش‌نمایش عکس پروفایل" src="" style="display:none"><div class="photo-preview" id="photoPlaceholder">＋</div><div class="photo-pick-copy"><strong>عکس اختصاصی تو</strong><small>عکس انتخابی بعد از ذخیره برای همه اعضای همین لابی نمایش داده می‌شه. حداکثر ۲ مگابایت.</small><button type="button" id="choosePhotoBtn">انتخاب از گالری</button></div></div>
+  <input class="photo-input" id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp">
+  <button type="button" class="btn full save-profile" id="saveProfile">Save</button>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="infoModal" aria-hidden="true">
+  <section class="info-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="بستن">×</button>
+    <div class="modal-kicker">LUMORA · WATCH TOGETHER</div>
+    <h2 id="modalTitle">به لومورا خوش اومدی</h2>
+    <div id="modalBody" class="modal-body"></div>
+  </section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ckbpsvbfmfgszhgubgea.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nfn7MU6unyAAX6bzyGS5FQ_uwCX3bid";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $=id=>document.getElementById(id);
+let isLeader=false, myName='', roomCode='', roomId=null, userId=null, toastTimer;
+let roomChannel=null, presenceChannel=null, remotePlaybackUpdate=false, lastPositionWrite=0, latestPlaybackState=null;
+let presenceAvatarByName=new Map();
+
+function notify(message){
+  const t=$('toast'); t.textContent=message; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function safeName(value,fallback){
+  const name=String(value||'').trim().replace(/\s+/g,' ');
+  return name.slice(0,20)||fallback;
+}
+let selectedProfile=null, pendingProfileResolve=null, selectedPhotoFile=null, selectedPhotoPreviewUrl=null, selectedPhotoUrl='';
+const PROFILE_NAME_KEY='lumora.profile.name.v1';
+const PROFILE_AVATAR_KEY='lumora.profile.avatar.v1';
+function readSavedProfile(){
+  try{return {name:localStorage.getItem(PROFILE_NAME_KEY)||'',avatar:localStorage.getItem(PROFILE_AVATAR_KEY)||''};}
+  catch(_){return {name:'',avatar:''};}
+}
+function saveProfileLocally(name,avatarUrl){
+  try{localStorage.setItem(PROFILE_NAME_KEY,name);if(avatarUrl)localStorage.setItem(PROFILE_AVATAR_KEY,avatarUrl);else localStorage.removeItem(PROFILE_AVATAR_KEY);}catch(_){/* private browsing or storage quota */}
+}
+async function chooseProfile(){
+  let saved=readSavedProfile();
+  try{
+    const {data,error}=await supabaseClient.rpc('get_my_profile');
+    if(!error){const row=Array.isArray(data)?data[0]:data;if(row){saved={name:row.display_name||saved.name,avatar:row.avatar_url||saved.avatar};saveProfileLocally(saved.name,saved.avatar);}}
+  }catch(_){}
+  $('profileName').value=saved.name; selectedPhotoFile=null; selectedPhotoUrl=saved.avatar;
+  if(selectedPhotoPreviewUrl){URL.revokeObjectURL(selectedPhotoPreviewUrl);selectedPhotoPreviewUrl=null;}
+  $('profilePhoto').value='';
+  if(selectedPhotoUrl){$('photoPreview').src=selectedPhotoUrl;$('photoPreview').style.display='block';$('photoPlaceholder').style.display='none';}
+  else{$('photoPreview').style.display='none';$('photoPreview').removeAttribute('src');$('photoPlaceholder').style.display='grid';}
+  $('profileModal').classList.add('open');$('profileModal').setAttribute('aria-hidden','false');
+  setTimeout(()=>$('profileName').focus(),80);
+  return new Promise(resolve=>{pendingProfileResolve=resolve;});
+}
+function closeProfilePicker(value){
+  $('profileModal').classList.remove('open');$('profileModal').setAttribute('aria-hidden','true');
+  if(pendingProfileResolve){pendingProfileResolve(value);pendingProfileResolve=null;}
+}
+async function uploadProfilePhoto(file){
+  if(!file) return null;
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)) throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشه.');
+  if(file.size>2*1024*1024) throw new Error('حجم عکس باید کمتر از ۲ مگابایت باشه.');
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=`${userId}/profile/${Date.now()}.${ext}`;
+  const {error}=await supabaseClient.storage.from('profile-photos').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+  if(error) throw error;
+  const {data}=supabaseClient.storage.from('profile-photos').getPublicUrl(path);
+  return data.publicUrl;
+}
+async function getProfileAvatar(picked){
+  if(picked.photoUrl) return picked.photoUrl;
+  if(!picked.photo) return '';
+  try{
+    const url=await uploadProfilePhoto(picked.photo);
+    if(!url) throw new Error('آدرس عکس از فضای ذخیره‌سازی دریافت نشد.');
+    selectedPhotoUrl=url;saveProfileLocally(picked.name,url);
+    return url;
+  }catch(error){
+    console.warn('LUMORA profile photo upload:',error);
+    throw new Error('آپلود عکس پروفایل انجام نشد. تنظیمات Storage و دسترسی عکس‌ها را بررسی کن.');
+  }
+}
+async function saveRoomProfile(roomValue,name,avatarUrl){
+  const {error}=await supabaseClient.rpc('save_room_profile',{p_room_id:roomValue,p_display_name:name,p_avatar_url:avatarUrl||null});
+  if(error) throw error;
+  saveProfileLocally(name,avatarUrl||'');
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function safeAvatarUrl(value){
+  try{const u=new URL(String(value||''));return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}
+}
+function paintChatMessage(el){
+  const name=el.dataset.sender||'مهمان', message=el.dataset.message||'';
+  const avatar=safeAvatarUrl(el.dataset.avatarUrl||presenceAvatarByName.get(name));
+  const pic=avatar?`<img class="msg-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy">`:'<div class="msg-avatar msg-avatar-fallback">👤</div>';
+  el.innerHTML=pic+`<div class="msg-content"><b>${escapeHtml(name)}</b><span>${escapeHtml(message)}</span></div>`;
+}
+function refreshMessageAvatars(){
+  document.querySelectorAll('#messages .chat-message').forEach(paintChatMessage);
+}
+function addMessage(name,msg,system=false,avatarUrl=''){
+  const el=document.createElement('div');
+  if(system){el.className='msg system';el.textContent=String(msg);}
+  else{el.className='msg chat-message';el.dataset.sender=String(name||'مهمان');el.dataset.message=String(msg||'');el.dataset.avatarUrl=String(avatarUrl||'');paintChatMessage(el);}
+  $('messages').appendChild(el); $('messages').scrollTop=$('messages').scrollHeight;
+}
+function renderMembers(presenceState){
+  const people=[];
+  Object.values(presenceState||{}).forEach(entries=>{(entries||[]).forEach(entry=>{if(!people.some(p=>p.user_id===entry.user_id)) people.push(entry);});});
+  presenceAvatarByName=new Map();
+  people.forEach(person=>{const avatar=person.avatarUrl||(person.user_id===userId?(selectedProfile?.url||selectedPhotoPreviewUrl):'');if(person.name&&avatar)presenceAvatarByName.set(person.name,avatar);if(person.user_id===userId&&!person.avatarUrl&&avatar)person.avatarUrl=avatar;});
+  refreshMessageAvatars();
+  if(!people.length) people.push({user_id:userId,name:myName,leader:isLeader,avatarUrl:selectedProfile?.url});
+  $('members').innerHTML=people.map(m=>{
+    const avatar=m.avatarUrl?`<img src="${escapeHtml(m.avatarUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span>👤</span>';
+    return `<div class="member-card ${m.leader?'leader':''}"><div class="member-avatar photo-avatar">${avatar}</div><div class="member-info"><b>${escapeHtml(m.name||'مهمان')}</b></div></div>`;
+  }).join('');
+  const online=$('members').parentElement.querySelector('.online');
+  if(online) online.innerHTML='<i class="dot"></i> '+people.length+' نفر آنلاین';
+}
+
+let typingTimer=null, isTyping=false, controlsHideTimer=null;
+function renderTyping(presenceState){
+  const names=[];
+  Object.values(presenceState||{}).forEach(entries=>(entries||[]).forEach(entry=>{
+    if(entry.user_id!==userId && entry.typing && entry.name && !names.includes(entry.name)) names.push(entry.name);
+  }));
+  const el=$('typingIndicator');
+  if(!el) return;
+  if(!names.length){el.classList.remove('active');el.innerHTML='';return;}
+  const label=names.length===1?names[0]+' در حال نوشتن…':names.slice(0,2).join(' و ')+' در حال نوشتن…';
+  el.innerHTML=escapeHtml(label)+' <span class="typing-dots"><i></i><i></i><i></i></span>';
+  el.classList.add('active');
+}
+async function setTyping(value){
+  if(!presenceChannel || !userId) return;
+  isTyping=value;
+  try{await presenceChannel.track({user_id:userId,name:myName,leader:isLeader,typing:value,avatarUrl:selectedProfile?.url,joined_at:new Date().toISOString()});}catch(_){}
+}
+function showVideoControls(){
+  const overlay=$('videoOverlay'); if(!overlay) return;
+  overlay.classList.add('show-controls');
+  clearTimeout(controlsHideTimer);
+  controlsHideTimer=setTimeout(()=>overlay.classList.remove('show-controls'),2600);
+}
+function fmtTime(seconds){
+  if(!Number.isFinite(seconds)||seconds<0) seconds=0;
+  const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=Math.floor(seconds%60);
+  return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;
+}
+function updateVideoUI(){
+  const v=$('video'); if(!v) return;
+  const bar=$('seekBar');
+  if(bar && Number.isFinite(v.duration)&&v.duration>0) bar.value=String(Math.round(v.currentTime/v.duration*1000));
+  const label=$('timeLabel'); if(label) label.textContent=fmtTime(v.currentTime)+' / '+fmtTime(v.duration);
+  const play=$('overlayPlay'); if(play) play.textContent=v.paused?'▶':'Ⅱ';
+}
+
+async function ensureAuth(){
+  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError) throw sessionError;
+  if(session?.user){userId=session.user.id;return;}
+  const {data,error}=await supabaseClient.auth.signInAnonymously();
+  if(error) throw error;
+  userId=data.user.id;
+}
+async function startPresence(){
+  if(presenceChannel) await supabaseClient.removeChannel(presenceChannel);
+  presenceChannel=supabaseClient.channel('presence:'+roomId,{
+    config:{presence:{key:userId}}
+  });
+  presenceChannel
+    .on('presence',{event:'sync'},()=>{renderMembers(presenceChannel.presenceState());renderTyping(presenceChannel.presenceState());})
+    .subscribe(async status=>{
+      if(status==='SUBSCRIBED'){
+        await presenceChannel.track({user_id:userId,name:myName,leader:isLeader,typing:false,avatarUrl:selectedProfile?.url,joined_at:new Date().toISOString()});
+      }
+    });
+}
+async function loadChat(){
+  const {data,error}=await supabaseClient
+    .from('chat_messages')
+    .select('id,message,created_at,room_members(display_name,avatar_url)')
+    .eq('room_id',roomId)
+    .order('created_at',{ascending:true})
+    .limit(100);
+  if(error) throw error;
+  $('messages').innerHTML='';
+  if(!data.length) addMessage('سیستم','به سینمای گروهی خوش اومدی 🍿',true);
+  data.forEach(m=>addMessage(m.room_members?.display_name||'مهمان',m.message,false,m.room_members?.avatar_url||''));
+}
+async function loadPlayback(){
+  const {data,error}=await supabaseClient.from('room_playback')
+    .select('*').eq('room_id',roomId).single();
+  if(error) throw error;
+  applyPlayback(data);
+}
+function applyPlayback(state){
+  if(!state) return;
+  latestPlaybackState=state;
+  const v=$('video');
+  remotePlaybackUpdate=true;
+  const source=String(state.video_url||'').trim();
+  if(source){
+    $('videoUrl').value=source;
+    if(v.getAttribute('src')!==source){
+      v.onloadedmetadata=()=>{
+        const target=Number(state.playback_position)||0;
+        if(Number.isFinite(target) && Math.abs(v.currentTime-target)>1.5) v.currentTime=target;
+        if(state.is_playing) v.play().catch(()=>{}); else v.pause();
+        setTimeout(()=>{remotePlaybackUpdate=false;},500);
+      };
+      v.onerror=()=>{remotePlaybackUpdate=false;notify('ویدیوی اتاق بارگذاری نشد؛ لینک باید مستقیم و قابل پخش باشد.');};
+      v.src=source;
+      v.style.display='block';
+      $('emptyPlayer').style.display='none';
+      v.load();
+    }else if(v.readyState>=1){
+      const target=Number(state.playback_position)||0;
+      if(Number.isFinite(target) && Math.abs(v.currentTime-target)>1.5) v.currentTime=target;
+      if(state.is_playing) v.play().catch(()=>{}); else v.pause();
+      setTimeout(()=>{remotePlaybackUpdate=false;},400);
+    }else{
+      v.onloadedmetadata=()=>{
+        const target=Number(latestPlaybackState?.playback_position)||0;
+        if(Math.abs(v.currentTime-target)>1.5) v.currentTime=target;
+        if(latestPlaybackState?.is_playing) v.play().catch(()=>{}); else v.pause();
+        setTimeout(()=>{remotePlaybackUpdate=false;},500);
+      };
+    }
+  }else{
+    v.pause();
+    v.removeAttribute('src');
+    v.load();
+    v.style.display='none';
+    $('emptyPlayer').style.display='flex';
+    setTimeout(()=>{remotePlaybackUpdate=false;},300);
+  }
+}
+async function savePlayback(patch){
+  if(!isLeader || !roomId || remotePlaybackUpdate) return;
+  const payload={...patch,updated_at:new Date().toISOString(),updated_by:userId};
+  const {error}=await supabaseClient.from('room_playback').update(payload).eq('room_id',roomId);
+  if(error) notify('ذخیره وضعیت پخش ناموفق بود: '+error.message);
+}
+async function startRoomRealtime(){
+  if(roomChannel) await supabaseClient.removeChannel(roomChannel);
+  roomChannel=supabaseClient.channel('room-live:'+roomId)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'room_id=eq.'+roomId},async payload=>{
+      const {data}=await supabaseClient.from('chat_messages')
+        .select('id,message,room_members(display_name,avatar_url)')
+        .eq('id',payload.new.id).maybeSingle();
+      if(data) addMessage(data.room_members?.display_name||'مهمان',data.message,false,data.room_members?.avatar_url||'');
+    })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'room_playback',filter:'room_id=eq.'+roomId},payload=>{
+      if(!isLeader || payload.new.updated_by!==userId) applyPlayback(payload.new);
+    })
+    .subscribe(status=>{
+      if(status==='CHANNEL_ERROR' || status==='TIMED_OUT') notify('اتصال زنده اتاق برقرار نشد؛ تنظیمات Realtime و دسترسی جدول‌ها باید بررسی شود.');
+    });
+}
+async function enterRoom(leader,name,id,codeValue){
+  isLeader=leader; myName=safeName(name,leader?'لیدر':'مهمان'); roomId=id; roomCode=codeValue;
+  $('home').classList.add('hidden'); $('room').classList.add('active');
+  $('roomCode').textContent=roomCode;
+  $('leaderLabel').textContent=isLeader?'👑 لیدر · کنترل پخش دست توست':'👀 تماشاگر · فیلم و چت مشترک؛ کنترل دست لیدر است';
+  $('urlBar').style.display=isLeader?'flex':'none';
+  $('videoOverlay').style.display=isLeader?'flex':'none';
+  $('video').controls=false;
+  $('messages').innerHTML='<div class="msg system">در حال اتصال به اتاق…</div>';
+  await startRoomRealtime();
+  await startPresence();
+  await Promise.all([loadChat(),loadPlayback()]);
+}
+async function createRoom(){
+  const picked=await chooseProfile();if(!picked)return;
+  const name=safeName(picked.name,'لیدر');
+  const avatarUrl=await getProfileAvatar(picked);
+  const {data,error}=await supabaseClient.rpc('create_room',{ 
+    p_display_name:name,p_room_name:'LUMORA'
+  });
+  if(error) throw error;
+  const row=Array.isArray(data)?data[0]:data;
+  if(!row?.created_room_id || !row?.created_room_code) throw new Error('پاسخ ساخت لابی از سرور ناقص بود؛ خروجی create_room را بررسی کن.');
+  await saveRoomProfile(row.created_room_id,name,avatarUrl);
+  selectedProfile={url:avatarUrl};
+  const createdCode=String(row.created_room_code).trim().toUpperCase();
+  if(!/^[A-Z0-9]{8}$/.test(createdCode)) throw new Error('کد برگشتی سرور ۸ کاراکتری نیست؛ تابع create_room باید بررسی شود.');
+  await enterRoom(true,name,row.created_room_id,createdCode);
+  notify('لابی آنلاین ساخته شد؛ کد رو برای دوستانت بفرست.');
+}
+async function joinRoom(){
+  const c=$('joinCode').value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{8}$/.test(c)){notify('کد دعوت باید دقیقاً ۸ کاراکتر باشه.');$('joinCode').focus();return;}
+  const picked=await chooseProfile();if(!picked)return;
+  const name=safeName(picked.name,'مهمان');
+  const avatarUrl=await getProfileAvatar(picked);
+  const {data,error}=await supabaseClient.rpc('join_room',{p_code:c,p_display_name:name});
+  if(error) throw error;
+  const row=Array.isArray(data)?data[0]:data;
+  const returnedCode=row?.room_code ?? row?.code;
+  if(!row?.room_id || !returnedCode) throw new Error('پاسخ ورود از سرور ناقص بود؛ خروجی join_room را بررسی کن.');
+  await saveRoomProfile(row.room_id,name,avatarUrl);
+  selectedProfile={url:avatarUrl};
+  const joinedCode=String(returnedCode).trim().toUpperCase();
+  if(!/^[A-Z0-9]{8}$/.test(joinedCode)) throw new Error('کد لابی برگشتی از سرور معتبر نیست.');
+  await enterRoom(false,name,row.room_id,joinedCode);
+  notify('با موفقیت وارد لابی شدی.');
+}
+
+$('choosePhotoBtn').onclick=()=>$('profilePhoto').click();
+$('profilePhoto').onchange=()=>{
+  const file=$('profilePhoto').files?.[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('فقط عکس JPG، PNG یا WEBP انتخاب کن.');$('profilePhoto').value='';return;}
+  if(file.size>2*1024*1024){notify('حجم عکس باید کمتر از ۲ مگابایت باشه.');$('profilePhoto').value='';return;}
+  selectedPhotoFile=file;selectedPhotoUrl='';
+  if(selectedPhotoPreviewUrl)URL.revokeObjectURL(selectedPhotoPreviewUrl);
+  selectedPhotoPreviewUrl=URL.createObjectURL(file);
+  $('photoPreview').src=selectedPhotoPreviewUrl;$('photoPreview').style.display='block';$('photoPlaceholder').style.display='none';
+};
+$('saveProfile').onclick=()=>{
+  const name=safeName($('profileName').value,'');
+  if(!name){notify('اول اسمت رو وارد کن.');$('profileName').focus();return;}
+  if(!selectedPhotoFile&&!selectedPhotoUrl){notify('اول عکس پروفایلت رو از گالری انتخاب کن.');return;}
+  saveProfileLocally(name,selectedPhotoUrl);
+  closeProfilePicker({name,photo:selectedPhotoFile,photoUrl:selectedPhotoUrl});
+};
+$('profileName').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveProfile').click();});
+
+$('createBtn').onclick=async()=>{
+  $('createBtn').disabled=true;
+  try{await ensureAuth();await createRoom();}
+  catch(e){notify('ساخت لابی انجام نشد: '+(e.message||'خطای اتصال'));}
+  finally{$('createBtn').disabled=false;}
+};
+$('joinBtn').onclick=async()=>{
+  $('joinBtn').disabled=true;
+  try{await ensureAuth();await joinRoom();}
+  catch(e){notify('ورود به لابی انجام نشد: '+(e.message||'کد یا اتصال رو بررسی کن'));}
+  finally{$('joinBtn').disabled=false;}
+};
+$('joinCode').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)});
+$('joinCode').addEventListener('paste',()=>setTimeout(()=>{$('joinCode').value=$('joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)},0));
+$('copyCode').onclick=async()=>{
+  try{await navigator.clipboard.writeText(roomCode);notify('کد دعوت کپی شد.')}
+  catch{notify('کپی خودکار در دسترس نیست؛ کد رو دستی کپی کن.')}
+};
+async function sendMessage(){
+   const t=$('chatInput').value.trim(); if(!t)return;
+   if(!roomId){notify('اول وارد یک لابی شو.');return;}
+   $('sendBtn').disabled=true;
+   try{
+     const {error}=await supabaseClient.rpc('send_chat_message',{p_room_id:roomId,p_message:t});
+     if(error) throw error;
+     $('chatInput').value=''; $('chatInput').focus(); setTyping(false);
+   }catch(e){
+     notify('ارسال پیام ناموفق بود: '+(e.message||'خطای اتصال'));
+   }finally{
+     $('sendBtn').disabled=false;
+   }
+}
+$('sendBtn').onclick=sendMessage;
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+$('chatInput').addEventListener('input',()=>{
+  if(!$('chatInput').value.trim()){clearTimeout(typingTimer);setTyping(false);return;}
+  setTyping(true);clearTimeout(typingTimer);typingTimer=setTimeout(()=>setTyping(false),1800);
+});
+
+$('loadVideo').onclick=async()=>{
+  const url=$('videoUrl').value.trim(); if(!url)return notify('اول لینک ویدیو رو وارد کن.');
+  let parsed; try{parsed=new URL(url)}catch{return notify('لینک معتبر نیست.')}
+  if(!['http:','https:'].includes(parsed.protocol))return notify('فقط لینک HTTP یا HTTPS مجازه.');
+  const v=$('video'); v.onerror=()=>notify('این لینک پخش نشد؛ ممکنه مستقیم یا قابل دسترس نباشه.');
+  v.onloadedmetadata=()=>notify('ویدیو آماده پخشه.');
+  v.src=url; v.style.display='block'; $('emptyPlayer').style.display='none'; $('videoOverlay').style.display=isLeader?'flex':'none'; v.load();
+  await savePlayback({video_url:url,is_playing:false,playback_position:0});
+};
+$('video').addEventListener('seeked',()=>{if(isLeader&&!remotePlaybackUpdate)savePlayback({playback_position:$('video').currentTime});});
+$('video').addEventListener('timeupdate',()=>{
+  if(!isLeader||remotePlaybackUpdate)return;
+  const now=Date.now();
+  if(now-lastPositionWrite>5000){
+    lastPositionWrite=now;
+    savePlayback({is_playing:!$('video').paused,playback_position:$('video').currentTime});
+  }
+});
+$('video').addEventListener('play',()=>{
+  if(isLeader&&!remotePlaybackUpdate) savePlayback({is_playing:true,playback_position:$('video').currentTime});
+});
+$('video').addEventListener('pause',()=>{
+  if(isLeader&&!remotePlaybackUpdate) savePlayback({is_playing:false,playback_position:$('video').currentTime});
+});
+
+$('playerBox').addEventListener('mousemove',showVideoControls);
+$('playerBox').addEventListener('click',async e=>{
+  showVideoControls();
+  if(e.target===$('video') && isLeader){
+    const v=$('video');
+    if(v.paused) await v.play().catch(()=>{}); else v.pause();
+  }
+});
+
+$('playerBox').addEventListener('touchstart',showVideoControls,{passive:true});
+$('centerPlay').onclick=async()=>{const v=$('video');if(!isLeader)return;if(v.paused)await v.play().catch(()=>{});else v.pause();showVideoControls();};
+$('overlayPlay').onclick=async()=>{const v=$('video');if(!isLeader)return;if(v.paused)await v.play().catch(()=>{});else v.pause();showVideoControls();};
+$('overlayBack').onclick=()=>{if(isLeader){$('video').currentTime=Math.max(0,$('video').currentTime-10);showVideoControls();}};
+$('overlayForward').onclick=()=>{if(isLeader){const v=$('video');v.currentTime=Math.min(v.duration||Infinity,v.currentTime+10);showVideoControls();}};
+$('seekBar').addEventListener('input',e=>{if(isLeader){const v=$('video');if(Number.isFinite(v.duration))v.currentTime=(Number(e.target.value)/1000)*v.duration;}});
+$('overlayFullscreen').onclick=()=>{const box=$('playerBox');if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});};
+$('video').addEventListener('timeupdate',updateVideoUI);
+$('video').addEventListener('play',updateVideoUI);
+$('video').addEventListener('pause',updateVideoUI);
+$('video').addEventListener('loadedmetadata',updateVideoUI);
+$('centerPlay').style.display='none';
+
+$('leaveBtn').onclick=async()=>{
+  if(!confirm('از این اتاق خارج می‌شی؟'))return;
+  if(presenceChannel){await presenceChannel.untrack();await supabaseClient.removeChannel(presenceChannel);presenceChannel=null;}
+  if(roomChannel){await supabaseClient.removeChannel(roomChannel);roomChannel=null;}
+  $('room').classList.remove('active'); $('home').classList.remove('hidden');
+  const v=$('video');v.pause();v.removeAttribute('src');v.load();v.style.display='none';
+  $('emptyPlayer').style.display='flex';$('videoUrl').value='';$('chatInput').value='';
+  $('messages').innerHTML='<div class="msg system">به سینمای گروهی خوش اومدی 🍿</div>';
+  roomId=null;roomCode='';notify('از لابی خارج شدی.');
+};
+
+
+const modalContent={
+  about:`<div class="creator-emblem">✦</div><p class="creator-name">TURKAY_VEGA</p><p class="creator-caption">CREATOR OF LUMORA</p><p>طراحی و توسعه تجربه تماشای گروهی لومورا.</p>`,
+  tutorial:`<div class="tutorial-intro">راهنمای سریع برای شروع تماشای گروهی</div><h3>۱. ساخت لابی</h3><ol><li>روی «ساخت لابی و دریافت کد» بزن.</li><li>اسم و عکس پروفایلت رو وارد کن و Save رو بزن.</li><li>کد دعوت رو برای دوستانت بفرست.</li></ol><h3>۲. ورود به لابی</h3><ol><li>کد ۸ کاراکتری رو وارد کن و روی «ورود به لابی» بزن.</li><li>اسم و عکس پروفایلت رو انتخاب کن و Save رو بزن.</li></ol><h3>۳. تماشای گروهی</h3><ol><li>لیدر لینک مستقیم و مجاز ویدیو مثل MP4 یا WebM رو وارد می‌کنه.</li><li>پخش، توقف و جلو/عقب بردن از کنترل‌های روی فیلم انجام می‌شه.</li><li>برای گفتگو از کادر چت استفاده کنید.</li></ol><p>نکته: لینک صفحه دانلود یا ویدیوهای دارای محدودیت دسترسی ممکنه پخش نشن.</p>`
+};
+function openInfo(type){
+  $('modalTitle').textContent=type==='about'?'سازنده':'آموزش استفاده از LUMORA';
+  $('modalBody').innerHTML=modalContent[type];
+  $('infoModal').classList.add('open');$('infoModal').setAttribute('aria-hidden','false');
+}
+function closeInfo(){$('infoModal').classList.remove('open');$('infoModal').setAttribute('aria-hidden','true');}
+$('aboutBtn').onclick=()=>openInfo('about');
+$('tutorialBtn').onclick=()=>openInfo('tutorial');
+$('modalClose').onclick=closeInfo;
+$('infoModal').addEventListener('click',e=>{if(e.target===$('infoModal'))closeInfo();});
+$('homeNav').onclick=()=>{if($('room').classList.contains('active'))notify('برای برگشت، اول از لابی خارج شو.');else window.scrollTo({top:0,behavior:'smooth'});};
+
+// Keep the page at the same scroll position while the mobile keyboard opens.
+let chatScrollLockY=null,chatBodyStyle=null;
+function restoreChatViewport(){
+  if(chatScrollLockY===null || document.activeElement!==$('chatInput')) return;
+  window.scrollTo(0,chatScrollLockY);
+}
+$('chatInput').addEventListener('focus',()=>{
+  if(chatScrollLockY!==null)return;
+  chatScrollLockY=window.scrollY;
+  chatBodyStyle={position:document.body.style.position,top:document.body.style.top,left:document.body.style.left,right:document.body.style.right,width:document.body.style.width};
+  document.documentElement.classList.add('chat-keyboard-open');
+  document.body.classList.add('chat-keyboard-open');
+  document.body.style.position='fixed';document.body.style.top=`-${chatScrollLockY}px`;
+  document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';
+  requestAnimationFrame(restoreChatViewport);
+});
+$('chatInput').addEventListener('blur',()=>{
+  if(chatScrollLockY===null)return;
+  const y=chatScrollLockY;chatScrollLockY=null;
+  document.documentElement.classList.remove('chat-keyboard-open');
+  document.body.classList.remove('chat-keyboard-open');
+  if(chatBodyStyle){Object.assign(document.body.style,chatBodyStyle);chatBodyStyle=null;}
+  window.scrollTo(0,y);
+});
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',()=>requestAnimationFrame(restoreChatViewport));
+  window.visualViewport.addEventListener('scroll',()=>requestAnimationFrame(restoreChatViewport));
+}
+
+// LUMORA soft button sound. Audio starts after the user's first touch (mobile browser requirement).
+let buttonSoundsEnabled=true, soundContext=null;
+function unlockSound(){
+  try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return; soundContext=soundContext||new Ctx(); if(soundContext.state==='suspended')soundContext.resume().catch(()=>{});}catch(_){}
+}
+function playSoftClick(){
+  if(!buttonSoundsEnabled) return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+    soundContext=soundContext||new Ctx();
+    const play=()=>{
+      if(!buttonSoundsEnabled||!soundContext||soundContext.state!=='running')return;
+      const osc=soundContext.createOscillator(),gain=soundContext.createGain(),now=soundContext.currentTime;
+      osc.type='sine';osc.frequency.setValueAtTime(680,now);osc.frequency.exponentialRampToValueAtTime(470,now+.065);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.085,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.12);
+      osc.connect(gain);gain.connect(soundContext.destination);osc.start(now);osc.stop(now+.1);
+    };
+    if(soundContext.state==='suspended')soundContext.resume().then(play).catch(()=>{});else play();
+  }catch(_){}
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button'))unlockSound();},{capture:true,passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('button'))playSoftClick();},true);
+
+
+// LUMORA installable PWA support (online features still require internet).
+let lumoraInstallPrompt = null;
+const installAppButton = document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  lumoraInstallPrompt = event;
+  if (installAppButton) installAppButton.hidden = false;
+});
+window.addEventListener('appinstalled', () => {
+  lumoraInstallPrompt = null;
+  if (installAppButton) installAppButton.hidden = true;
+  if (typeof notify === 'function') notify('LUMORA با موفقیت نصب شد ✨');
+});
+if (installAppButton) {
+  installAppButton.addEventListener('click', async () => {
+    if (!lumoraInstallPrompt) {
+      if (typeof notify === 'function') notify('برای نصب، منوی سه‌نقطه Chrome و گزینه Install app یا Add to Home screen رو بزن.');
+      return;
+    }
+    lumoraInstallPrompt.prompt();
+    await lumoraInstallPrompt.userChoice;
+    lumoraInstallPrompt = null;
+    installAppButton.hidden = true;
+  });
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((error) => console.warn('LUMORA service worker:', error));
+  });
+}
+
+(async()=>{
+  try{await ensureAuth();}
+  catch(e){notify('اتصال اولیه برقرار نشد. اینترنت و تنظیمات Supabase رو بررسی کن.');}
+})();
+
+</script>
+</body></html>
